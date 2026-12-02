@@ -1,0 +1,5 @@
+/* страницы документов */
+.document-container {width:100%;max-width:900px;margin:0 auto;}
+.document-back {display:inline-block;margin-bottom:24px;font-size:18px;}
+.document-text {font-size:18px;line-height:1.75;overflow-wrap:anywhere;white-space:pre-line;}
+.document-text p {margin:20px 0;}

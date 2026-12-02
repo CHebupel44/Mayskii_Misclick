@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<!-- подключение стилей и скриптов -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Александр</title>
+    <link rel="stylesheet" href="../style/common.css">
+    <link rel="stylesheet" href="../style/profile.css">
+    <script src="../script/storage.js" defer></script>
+    <script src="../script/common.js" defer></script>
+    <script src="../script/tasks.js" defer></script>
+    <script src="../script/participation.js" defer></script>
+    <script src="../script/profile-tabs.js" defer></script>
+    <script src="../script/user1.js" defer></script>
+    <link rel="stylesheet" href="../style/responsive.css">
+</head>
+<body class="profile-design">
+    <main class="profile-container">
+        <a class="back-link" href="../index.html">← На главную</a>
+
+        <!-- информация профиля -->
+        <header class="profile-header">
+            <div class="profile-left">
+                <img class="profile-photo"
+                     src="../images/avatar-profile1.jpg"
+                     alt="Александр">
+                <p class="profile-likes">♥ Всего лайков: 75</p>
+            </div>
+
+            <div class="profile-details">
+                <h1>Александр</h1>
+                <p>Возраст: 18 лет</p>
+                <p class="profile-description">
+                    Изучаю веб-разработку. Создаю сайты на HTML, CSS
+                    и JavaScript. Здесь собраны мои готовые работы
+                    и задания, над которыми я сейчас работаю.
+                </p>
+            </div>
+        </header>
+
+        <!-- вкладки работ -->
+        <nav class="profile-tabs" aria-label="Разделы работ">
+            <button class="active" data-filter="all">Мои работы (<span>2</span>)</button>
+            <button data-filter="done">Готовые (<span>2</span>)</button>
+            <button data-filter="progress">В процессе (<span>0</span>)</button>
+            <button data-filter="archive">Архив (<span>0</span>)</button>
+        </nav>
+
+        <section class="profile-group" data-status="done">
+            <div class="ready-heading">
+                <h2>Готовые работы</h2>
+                <button class="add-work" id="add-work" aria-label="Добавить работу">+</button>
+            </div>
+
+            <div class="works" id="ready-works">
+                <article class="work">
+                    <a href="work1.html">
+                        <img src="../images/work1.jpg" alt="Работа 1">
+                        <h3>Работа 1</h3>
+                    </a>
+                    <p>Просмотры: 120 · Лайки: 40</p>
+                </article>
+
+                <article class="work">
+                    <a href="work2.html">
+                        <img src="../images/work2.jpg" alt="Работа 2">
+                        <h3>Работа 2</h3>
+                    </a>
+                    <p>Просмотры: 90 · Лайки: 35</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="profile-group" data-status="progress">
+            <h2>Работы в процессе</h2>
+            <div class="tasks" id="in-progress"></div>
+            <p id="empty-progress">Пока нет работ в процессе.</p>
+        </section>
+
+        <section class="profile-group" data-status="archive" hidden>
+            <h2>Архив</h2>
+            <div class="tasks" id="archived-tasks"></div>
+            <p id="empty-archive">В архиве пока нет работ.</p>
+        </section>
+        <dialog class="unsubscribe-modal" id="work-editor">
+            <form id="create-work-form">
+                <h2>Новая работа</h2>
+                <label>Название<input id="new-work-title" maxlength="100" required></label>
+                <label>Описание<textarea id="new-work-description" maxlength="5000" required></textarea></label>
+                <label>Слова разработчика<textarea id="new-work-words" maxlength="3000"></textarea></label>
+                <p id="work-editor-message" role="status"></p>
+                <div class="modal-buttons">
+                    <button type="submit">Сохранить</button>
+                    <button type="button" id="cancel-work">Отмена</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+<template id="work-media"><img data-image="work1" src="../images/work1.jpg" alt="Работа 1"><img data-image="work2" src="../images/work2.jpg" alt="Работа 2"><img data-image="work3" src="../images/work3.jpg" alt="Работа 3"><img data-image="work4" src="../images/work4.jpg" alt="Работа 4"></template>
+
+<!-- подвал сайта -->
+<footer class="site-footer">
+    <nav aria-label="Документы сайта">
+        <a href="DOGOVORHTML.html">Договор оферты</a>
+        <a href="political.html">Политика конфиденциальности</a>
+    </nav>
+    <p>© Mayskii'Misclick</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* общая ширина и подвал */
+html {text-size-adjust:100%;-webkit-text-size-adjust:100%;}
+body {display:flex;flex-direction:column;min-height:100vh;min-height:100svh;}
+body > main {flex:1 0 auto;min-width:0;}
+.profile-container {width:100%;}
+.login {width:min(100%,520px);}
+img {max-width:100%;}
+input,textarea,select {max-width:100%;}
+input:focus-visible,textarea:focus-visible,select:focus-visible {outline:2px solid #41c5ff;outline-offset:3px;}
+.site-footer {flex-shrink:0;margin-top:48px;padding:24px 0 4px;border-top:1px solid #ffffff30;color:#d0d6ed;font-size:15px;}
+.site-footer nav {display:flex;flex-wrap:wrap;gap:12px 28px;}
+.site-footer a {display:inline-block;padding:8px 0;line-height:1.5;}
+.site-footer p {margin:14px 0 0;}
+.layout .site-footer {margin-left:230px;padding:24px 45px;background:#042650;}
+/* планшеты */
+@media (min-width:701px) and (max-width:1000px) {
+    .sidebar {width:200px;padding:24px 16px;}
+    .content {margin-left:200px;padding:28px;}
+    .layout .site-footer {margin-left:200px;padding:24px 28px;}
+    .profile-header {grid-template-columns:200px minmax(0,1fr);gap:28px;}
+    .profile-photo {width:190px;height:190px;}
+}
+/* телефон: основной текст и кнопки */
+@media (max-width:700px) {
+    body,body.profile-design,body.login-page {padding:20px 16px 0;font-size:16px;line-height:1.6;}
+    body.profile-design {background:linear-gradient(160deg,#252f87 35%,#0d0e2d);}
+    body.layout {padding:0;background:#252f87;}
+    h1 {font-size:28px;line-height:1.25;overflow-wrap:anywhere;}
+    h2,.section-title {font-size:23px;line-height:1.35;overflow-wrap:anywhere;}
+    h3 {line-height:1.4;overflow-wrap:anywhere;}
+    p {font-size:16px;line-height:1.65;overflow-wrap:anywhere;}
+    button,input,select,textarea {font-size:16px;}
+    button {min-height:44px;}
+    .works,.tasks {grid-template-columns:minmax(0,1fr);gap:16px;}
+    .work,.task {padding:16px;border-radius:8px;background:#042650;overflow-wrap:anywhere;}
+    .work p,.employer {font-size:16px;color:#d0d6ed;}
+    .work h3,.task h3 {font-size:21px;margin:12px 0;}
+    .work img,.empty-work-image {height:auto;aspect-ratio:1.8;}
+    .tag {font-size:14px;}
+    .actions,.modal-buttons {flex-wrap:wrap;gap:10px;}
+    .archive-work {margin-top:8px;font-size:16px;}
+    .unsubscribe-modal {max-height:calc(100dvh - 32px);overflow:auto;padding:20px;}
+    .notice {top:16px;right:16px;left:16px;max-width:none;padding:14px 16px;font-size:16px;}
+    /* главная, поиск и слайдер */
+    .sidebar {display:none;}
+    .mobile-header {display:flex;align-items:center;gap:16px;padding:20px 16px;}
+    #work-search {flex:1;width:0;min-width:0;min-height:46px;padding:10px 12px;border:0;border-radius:4px;background:#e4e4e4;color:#111;font:inherit;font-size:16px;}
+    #avatar-button {flex-shrink:0;width:56px;height:56px;padding:0;border:0;border-radius:50%;overflow:hidden;}
+    #mobile-avatar {display:block;width:100%;height:100%;object-fit:cover;}
+    .content {margin-left:0;padding:12px 16px 24px;}
+    .content section {margin-bottom:36px;}
+    .hero h1 {display:none;}
+    .slider {margin-top:0;}
+    .slides img {height:210px;aspect-ratio:auto;object-fit:cover;}
+    .arrow {width:44px;min-height:52px;padding:8px;font-size:24px;}
+    .dots {gap:6px;margin-top:4px;}
+    .dots button {width:38px;height:44px;min-height:44px;background:transparent;display:grid;place-items:center;}
+    .dots button::before {content:"";width:30px;height:6px;border-radius:6px;background:#ffffff80;}
+    .dots button.active {background:transparent;}
+    .dots button.active::before {background:#41c5ff;}
+    .mobile-filter {display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin:16px 0;color:#41c5ff;}
+    .mobile-filter label {font-size:18px;}
+    .mobile-filter select {min-height:44px;min-width:0;max-width:100%;padding:8px;border:1px solid #41c5ff;background:#042650;color:white;font:inherit;font-size:16px;}
+    #main-works {grid-template-columns:minmax(0,1fr);}
+    #profile-menu {width:min(300px,calc(100% - 32px));margin:88px 16px 16px auto;max-height:calc(100dvh - 104px);padding:18px;}
+    #profile-menu > a,#profile-menu summary,.menu-back {font-size:20px;min-height:44px;}
+    .menu-setting {font-size:16px;}
+    body.large-text .content,body.large-text .work p {font-size:18px;}
+    /* профили пользователей и работодателей */
+    .profile-design .account {display:none;}
+    .back-link,.profile-design .back-link {font-size:23px;margin-bottom:28px;line-height:1.4;}
+    .profile-header {grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start;padding:0;}
+    .profile-left,.profile-details {min-width:0;}
+    .profile-photo {display:block;width:96px;height:96px;border-radius:50%;}
+    .profile-likes {margin:12px 0 0;padding:0;font-size:16px;line-height:1.5;text-align:left;overflow-wrap:normal;}
+    .profile-details h1 {margin:0 0 12px;padding:0;width:auto;min-width:0;font-size:24px;line-height:1.25;text-align:left;}
+    .profile-details > p,.profile-description {display:block;margin:10px 0 0;padding:0;font-size:16px;line-height:1.65;text-align:left;overflow-wrap:anywhere;}
+    #employer-organization {font-size:19px;line-height:1.4;margin:16px 0;overflow-wrap:anywhere;}
+    .profile-tabs,.case-tabs {flex-wrap:nowrap;justify-content:flex-start;gap:22px;margin:30px 0 0;padding:12px 0 6px;overflow-x:auto;border-top:2px solid #00baff;}
+    .profile-tabs button,.case-tabs button {flex-shrink:0;font-size:16px;line-height:1.5;white-space:nowrap;min-height:44px;}
+    .profile-group,.case-section {margin-top:24px;}
+    .ready-heading {justify-content:space-between;gap:12px;}
+    .ready-heading h2 {margin:0;}
+    .add-work {min-width:44px;}
+    /* работы и задания */
+    .work-page,.task-page {width:100%;margin:24px auto;}
+    .work-title {flex-wrap:wrap;gap:12px;}
+    .work-image {max-width:100%;height:auto;max-height:340px;margin:20px 0;}
+    .primary-button {min-height:46px;max-width:100%;}
+    .rating {display:flex;flex-wrap:wrap;gap:4px;}
+    .rating button {width:44px;height:48px;font-size:34px;}
+    .like {min-height:44px;}
+    /* авторизация, регистрация и восстановление */
+    .auth-back {font-size:23px;line-height:1.4;}
+    .login {width:100%;max-width:440px;margin:26px auto 0;}
+    .login h1,.recovery h1 {font-size:28px;line-height:1.3;margin:0 0 28px;}
+    .auth-tabs,.recovery .auth-tabs {display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin:0 0 24px;font-size:18px;}
+    .auth-tabs span {margin-right:8px;}
+    .auth-tabs button {font-size:18px;padding:8px;min-height:44px;}
+    .login label {font-size:16px;margin-bottom:6px;}
+    .login input,.login input[type="password"] {display:block;width:100%;height:46px;padding:10px 12px;margin:0 0 20px;font-size:16px;border-radius:3px;}
+    #password-fields > input:last-of-type {margin-bottom:10px;}
+    .forgot,.auth-hint {font-size:16px;line-height:1.6;}
+    .other-login {margin-top:28px;font-size:16px;}
+    .other-login p {margin:0 0 14px;}
+    .login-methods {display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;}
+    .login-methods button {width:44px;height:44px;font-size:18px;}
+    .login-methods img,.login-methods svg {max-width:100%;max-height:100%;}
+    .login-submit,#register-form .login-submit,.recovery .login-submit {width:100%;min-height:48px;margin:24px auto 0;padding:10px;font-size:20px;line-height:1.4;white-space:normal;}
+    .auth-switch {margin:16px 0 0;font-size:16px;line-height:1.6;}
+    #login-message,#register-message,#code-message,#recovery-message {font-size:16px;line-height:1.5;}
+    .code-description {font-size:18px;margin:24px 0;}
+    .code-inputs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;}
+    .code-inputs input {width:100%;height:48px;padding:4px;font-size:24px;}
+    /* документы и подвал */
+    .document-text {font-size:16px;line-height:1.75;}
+    .document-container h1 {font-size:26px;}
+    .site-footer,.layout .site-footer {margin:36px 0 0;padding:20px 0 24px;font-size:16px;}
+    .layout .site-footer {padding-left:16px;padding-right:16px;}
+    .site-footer nav {flex-direction:column;align-items:flex-start;gap:4px;}
+    .site-footer a {min-height:44px;font-size:16px;overflow-wrap:anywhere;}
+    .site-footer p {font-size:16px;}
+}
+/* узкие телефоны */
+@media (max-width:360px) {
+    .profile-header {grid-template-columns:80px minmax(0,1fr);gap:14px;}
+    .profile-photo {width:80px;height:80px;}
+    .profile-details h1 {font-size:22px;}
+    .mobile-header {gap:12px;}
+    .slides img {height:180px;}
+}

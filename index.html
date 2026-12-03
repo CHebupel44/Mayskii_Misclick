@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<!-- подключение стилей и скриптов -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Главная</title>
+    <link rel="stylesheet" href="./front/style/common.css">
+    <link rel="stylesheet" href="./front/style/index.css">
+    <script src="./front/script/storage.js" defer></script>
+    <script src="./front/script/auth.js" defer></script>
+    <script src="./front/script/index.js" defer></script>
+    <link rel="stylesheet" href="./front/style/responsive.css">
+</head>
+<body class="layout">
+    <!-- боковая панель -->
+    <aside class="sidebar">
+    <img class="avatar" id="sidebar-avatar" data-guest-src="./front/images/avatar-guest.svg"
+         src="./front/images/avatar-profile1.jpg"
+         alt="Аватар Александра">
+
+    <h2 id="sidebar-name">Александр</h2>
+    <a id="sidebar-profile" href="./front/html/user1.html">Перейти в профиль</a>
+
+    <nav id="sidebar-works">
+        <a href="./front/html/work1.html">Работа 1</a>
+        <a href="./front/html/work2.html">Работа 2</a>
+    </nav>
+
+    <a class="logout" id="sidebar-action" href="./front/html/register.html">Выйти</a>
+    </aside>
+
+    <!-- поиск и аватар на телефоне -->
+    <header class="mobile-header">
+    <input id="work-search" type="search"
+           placeholder="⌕ Поиск..." aria-label="Поиск работ">
+
+    <button id="avatar-button" type="button"
+            aria-label="Открыть меню профиля"
+            aria-haspopup="dialog">
+        <img src="./front/images/avatar-profile1.jpg" id="mobile-avatar" alt="Аватар профиля">
+    </button>
+</header>
+
+<!-- модальное окно при нажатии на иконку профиля -->
+<dialog id="profile-menu">
+    <button class="menu-back" id="close-profile-menu" type="button">
+        ← Назад 
+    </button>
+
+    <a id="mobile-profile" href="./front/html/user1.html">Профиль</a>
+
+    <details>
+        <summary>Настройки</summary>
+        <label class="menu-setting">
+            <input id="large-text" type="checkbox">
+            Крупный текст
+        </label>
+    </details>
+
+    <a id="mobile-account-action" href="./front/html/register.html">Выйти</a>
+</dialog>
+
+    <main class="content">
+
+        <!-- слайдер -->
+        <section class="hero">
+            <h1>Оцените лучшие работы месяца</h1>
+
+            <div class="slider">
+                <div class="slides" id="slides">
+                    <img src="./front/images/work1.jpg" alt="Работа 1">
+                    <img src="./front/images/work2.jpg" alt="Работа 2">
+                    <img src="./front/images/work3.jpg" alt="Работа 3">
+                    <img src="./front/images/work4.jpg" alt="Работа 4">
+                </div>
+
+                <button class="arrow prev" onclick="changeSlide(-1)" aria-label="Предыдущий слайд">❮</button>
+                <button class="arrow next" onclick="changeSlide(1)" aria-label="Следующий слайд">❯</button>
+            </div>
+
+            <div class="dots">
+                <button class="active" onclick="showSlide(0)" aria-label="Слайд 1"></button>
+                <button onclick="showSlide(1)" aria-label="Слайд 2"></button>
+                <button onclick="showSlide(2)" aria-label="Слайд 3"></button>
+                <button onclick="showSlide(3)" aria-label="Слайд 4"></button>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Самые популярные работы</h2>
+
+            <div class="mobile-filter">
+                <label for="work-filter">Фильтр ▽</label>
+                <select id="work-filter">
+                    <option value="all">Все работы</option>
+                    <option value="mine">Мои работы</option>
+                    <option value="others">Другие авторы</option>
+                    <option value="popular">По популярности</option>
+                </select>
+            </div>
+
+<p id="no-works" hidden>Работы не найдены.</p>
+<div class="works" id="main-works">
+                <article class="work">
+                    <a href="./front/html/work1.html">
+                        <img src="./front/images/work1.jpg" alt="Работа 1">
+                        <h3>Работа 1</h3>
+                    </a>
+                    <a href="./front/html/user1.html">Александр</a>
+                    <p>Просмотры: 120 · Лайки: 40</p>
+                </article>
+
+                <article class="work">
+                    <a href="./front/html/work2.html">
+                        <img src="./front/images/work2.jpg" alt="Работа 2">
+                        <h3>Работа 2</h3>
+                    </a>
+                    <a href="./front/html/user1.html">Александр</a>
+                    <p>Просмотры: 90 · Лайки: 35</p>
+                </article>
+
+                <article class="work">
+                    <a href="./front/html/work3.html">
+                        <img src="./front/images/work3.jpg" alt="Работа 3">
+                        <h3>Работа 3</h3>
+                    </a>
+                    <a href="./front/html/user2.html">Евпатий</a>
+                    <p>Просмотры: 150 · Лайки: 20</p>
+                </article>
+
+                <article class="work">
+                    <a href="./front/html/work4.html">
+                        <img src="./front/images/work4.jpg" alt="Работа 4">
+                        <h3>Работа 4</h3>
+                    </a>
+                    <a href="./front/html/user3.html">Савелий</a>
+                    <p>Просмотры: 80 · Лайки: 15</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Задания от работодателей</h2>
+
+            <div class="tasks">
+                <a class="task" href="./front/html/task.html?id=1">
+                    <span class="tag">HTML / CSS</span>
+                    <h3>Сайт для кофейни</h3>
+                    <p>Создать страницу с меню, информацией о кофейне и контактами.</p>
+                    <p class="employer">Работодатель: Евкакий Борщёв</p>
+                </a>
+
+                <a class="task" href="./front/html/task.html?id=2">
+                    <span class="tag">HTML / CSS / JS</span>
+                    <h3>Каталог товаров</h3>
+                    <p>Сделать карточки товаров и поиск по названию.</p>
+                    <p class="employer">Работодатель: Максим Шабанов</p>
+                </a>
+
+                <a class="task" href="./front/html/task.html?id=3">
+                    <span class="tag">Вёрстка</span>
+                    <h3>Портфолио фотографа</h3>
+                    <p>Сверстать страницу с галереей, описанием услуг и контактами.</p>
+                    <p class="employer">Работодатель: Олег Смирнов</p>
+                </a>
+            </div>
+        </section>
+    </main>
+<template id="work-media"><img data-image="work1" src="./front/images/work1.jpg" alt="Работа 1"><img data-image="work2" src="./front/images/work2.jpg" alt="Работа 2"><img data-image="work3" src="./front/images/work3.jpg" alt="Работа 3"><img data-image="work4" src="./front/images/work4.jpg" alt="Работа 4"></template>
+
+<footer class="site-footer">
+    <p>© Mayskii'Misclick</p>
+    <p>Все права защищены</p>
+</footer>
+<template id="profile-media"><img data-profile="alexander" src="./front/images/avatar-profile1.jpg" alt="Александр"><img data-profile="evpatiy" src="./front/images/avatar-profile2.jpg" alt="Евпатий"><img data-profile="saveliy" src="./front/images/avatar-profile3.jpg" alt="Савелий"><img data-profile="guest" src="./front/images/avatar-guest.svg" alt="Аватар пользователя"></template>
+</body>
+</html>
